@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>도시 건설 플래시 게임</title>
+  <!-- Ruffle(플래시 에뮬레이터) CDN 불러오기 -->
+  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      color: #fff;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+    }
+    #game-container {
+      width: 800px;
+      height: 600px;
+    }
+    #status {
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="status">게임을 불러오는 중입니다...</div>
+  <div id="game-container"></div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const statusEl = document.getElementById("status");
+      const container = document.getElementById("game-container");
+
+      if (!window.RufflePlayer) {
+        statusEl.textContent = "Ruffle을 불러오지 못했습니다.";
+        return;
+      }
+
+      const ruffle = window.RufflePlayer.newest();
+      const player = ruffle.createPlayer();
+      container.appendChild(player);
+
+      player.load("city03.swf").then(() => {
+        statusEl.textContent = "";
+      }).catch((e) => {
+        console.error(e);
+        statusEl.textContent = "SWF 파일을 불러오지 못했습니다. city03.swf 파일이 index.html과 같은 위치에 있는지 확인해 주세요.";
+      });
+    });
+  </script>
+</body>
+</html>
